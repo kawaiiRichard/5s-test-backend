@@ -1,14 +1,14 @@
 serviceName: core_service
 grpc:
-  port: :5002
+  port: 5002
   development: true
 probes:
   readinessPath: /ready
   livenessPath: /live
-  port: :3003
-  pprof: :6003
-  prometheusPath: /metrics
-  prometheusPort: :8003
+  port: 3003
+  pprof: 6003
+  prometheusPath:
+  prometheusPort:
   checkIntervalSeconds: 10
 logger:
   level: debug
@@ -64,4 +64,8 @@ keycloak:
   authApiUrl: "https://api.5systems.ru/auth/v1"
   exportApiUrl: "https://api.5systems.ru/export/v1"
   storageApiUrl: "https://api.5systems.ru/storage/v1"
-
+weather:
+  api_key: "${WEATHER_API_KEY}"
+  base_url: "https://my.meteoblue.com/packages/basic-1h_basic-day"
+  cache_ttl_minutes: 30
+  timeout_seconds: 10

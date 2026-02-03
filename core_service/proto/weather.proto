@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package weather;
+
+option go_package = "./;coreService";
+
+service WeatherService {
+    rpc GetWeather(GetWeatherRequest) returns (GetWeatherResponse);
+}
+
+message GetWeatherRequest {
+    string city = 1;
+    string country_code = 2;
+}
+
+message GetWeatherResponse {
+    string city = 1;
+    string country_code = 2;
+    double temperature = 3;
+    string condition = 4;
+    int32 humidity = 5;      
+    double wind_speed = 6;   
+}

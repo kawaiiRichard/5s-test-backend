@@ -23,6 +23,10 @@ func init() {
 	flag.StringVar(&configPath, "config", "", "Reader microservice config path")
 }
 
+type WeatherConfig struct {
+	APIKey string `mapstructure:"weather_api_key" env:"WEATHER_API_KEY"`
+}
+
 type Config struct {
 	ServiceName     string              `mapstructure:"serviceName"`
 	Logger          *logger.Config      `mapstructure:"logger"`
@@ -37,6 +41,7 @@ type Config struct {
 	OTL             *tracing.OTLConfig  `mapstructure:"otl"`
 	API             API                 `mapstructure:"5sApi"`
 	DevelopeMode    bool                `mapstructure:"developeMode"`
+	Weather 		WeatherConfig 		`mapstructure:"weather"`
 }
 
 type GRPC struct {
@@ -73,6 +78,10 @@ type API struct {
 }
 
 func InitConfig() (*Config, error) {
+	if !flag.Parsed() {
+        flag.Parse()
+    }
+
 	if configPath == "" {
 		configPathFromEnv := os.Getenv(constants.ConfigPath)
 		if configPathFromEnv != "" {

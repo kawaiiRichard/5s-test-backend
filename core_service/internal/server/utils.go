@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/heptiolabs/healthcheck"
@@ -44,9 +45,38 @@ func (s *server) getConsumerGroupTopics() []string {
 	}
 }
 
-func (s *server) runHealthCheck(ctx context.Context) {
-	health := healthcheck.NewHandler()
+// fixPort добавляет двоеточие к порту если его нет
+func fixPort(port string) string {
+	if port == "" {
+		return ":3003" // дефолтный порт
+	}
+	
+	// Если порт уже начинается с двоеточия, возвращаем как есть
+	if strings.HasPrefix(port, ":") {
+		return port
+	}
+	
+	// Если это просто число, добавляем двоеточие
+	return ":" + port
+}
 
+func (s *server) runHTTPAndHealthCheck(ctx context.Context) {
+	// Создаем Echo сервер для HTTP API
+	e := echo.New()
+	e.Use(middleware.Recover())
+	e.Use(middleware.CORS())
+	e.Use(middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{
+		LogURI:    true,
+		LogStatus: true,
+		LogMethod: true,
+		LogValuesFunc: func(c echo.Context, v middleware.RequestLoggerValues) error {
+			s.log.Infof("HTTP %s %s %d", v.Method, v.URI, v.Status)
+			return nil
+		},
+	}))
+
+	// 1. Health check endpoints
+	health := healthcheck.NewHandler()
 	health.AddLivenessCheck(s.cfg.ServiceName, healthcheck.AsyncWithContext(ctx, func() error {
 		return nil
 	}, time.Duration(s.cfg.Probes.CheckIntervalSeconds)*time.Second))
@@ -63,27 +93,55 @@ func (s *server) runHealthCheck(ctx context.Context) {
 		return nil
 	}, time.Duration(s.cfg.Probes.CheckIntervalSeconds)*time.Second))
 
-	go func() {
-		s.log.Infof("Core microservice Kubernetes probes listening on port: %s", s.cfg.Probes.Port)
-		if err := http.ListenAndServe(s.cfg.Probes.Port, health); err != nil {
-			s.log.WarnMsg("ListenAndServe", err)
-		}
-	}()
-}
+	// Регистрируем health check endpoints в Echo
+	e.GET(s.cfg.Probes.ReadinessPath, echo.WrapHandler(health))
+	e.GET(s.cfg.Probes.LivenessPath, echo.WrapHandler(health))
 
-func (s *server) runMetrics(cancel context.CancelFunc) {
-	metricsServer := echo.New()
+	// 2. Weather HTTP endpoint
+	e.GET("/weather", func(c echo.Context) error {
+		city := c.QueryParam("city")
+		country := c.QueryParam("country_code")
+		
+		// TODO: Вызовите настоящий weather service через gRPC
+		// Пока тестовый ответ
+		return c.JSON(http.StatusOK, map[string]interface{}{
+			"city":    city,
+			"country": country,
+			"temp":    "25°C",
+			"source":  "core_service HTTP API",
+			"status":  "OK",
+		})
+	})
+
+	// 3. Другие API endpoints можно добавить здесь
+	e.GET("/", func(c echo.Context) error {
+		return c.JSON(http.StatusOK, map[string]string{
+			"service": s.cfg.ServiceName,
+			"status":  "running",
+			"version": "1.0.0",
+		})
+	})
+
+	// 4. Metrics если нужно
+	if s.cfg.Probes.PrometheusPath != "" && s.cfg.Probes.PrometheusPort != "" {
+		metricsServer := echo.New()
+		go func() {
+			metricsServer.Use(middleware.Recover())
+			metricsServer.GET(s.cfg.Probes.PrometheusPath, echo.WrapHandler(promhttp.Handler()))
+			port := fixPort(s.cfg.Probes.PrometheusPort)
+			s.log.Infof("Metrics server is running on port: %s", port)
+			if err := metricsServer.Start(port); err != nil {
+				s.log.Errorf("Metrics server error: %v", err)
+			}
+		}()
+	}
+
+	// Запускаем основной HTTP сервер
 	go func() {
-		metricsServer.Use(middleware.RecoverWithConfig(middleware.RecoverConfig{
-			StackSize:         stackSize,
-			DisablePrintStack: true,
-			DisableStackAll:   true,
-		}))
-		metricsServer.GET(s.cfg.Probes.PrometheusPath, echo.WrapHandler(promhttp.Handler()))
-		s.log.Infof("Metrics server is running on port: %s", s.cfg.Probes.PrometheusPort)
-		if err := metricsServer.Start(s.cfg.Probes.PrometheusPort); err != nil {
-			s.log.Errorf("metricsServer.Start: %v", err)
-			cancel()
+		port := fixPort(s.cfg.Probes.Port)
+		s.log.Infof("HTTP server (API + Health) listening on port: %s", port)
+		if err := e.Start(port); err != nil && err != http.ErrServerClosed {
+			s.log.Errorf("HTTP server error: %v", err)
 		}
 	}()
 }

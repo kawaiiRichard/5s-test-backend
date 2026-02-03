@@ -19,6 +19,7 @@ import (
 )
 
 type grpcService struct {
+	coreService.UnimplementedCoreServiceServer
 	log     logger.Logger
 	cfg     *config.Config
 	v       *validator.Validate

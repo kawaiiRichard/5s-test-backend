@@ -9,6 +9,7 @@ import (
 )
 
 type InvoiceHandler struct {
+	coreService.UnimplementedCoreServiceServer
 	ID          string `json:"id,omitempty"`
 	Version     string `json:"version,omitempty"`
 	Title       string `json:"title,omitempty"`

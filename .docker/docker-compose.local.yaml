@@ -1,32 +1,32 @@
 version: "3.8"
 
 services:
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: prometheus
-    ports:
-      - "9090:9090"
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-    volumes:
-      - ./.data/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    networks: [ "microservices" ]
+  #  prometheus:
+  #    image: prom/prometheus:latest
+  #    container_name: prometheus
+  #    ports:
+  #      - "9090:9090"
+  #    command:
+  #      - --config.file=/etc/prometheus/prometheus.yml
+  #    volumes:
+  #      - ./.data/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  #    networks: [ "microservices" ]
 
   node_exporter:
     container_name: node_exporter_container
     restart: always
     image: prom/node-exporter
     ports:
-      - '9101:9100'
-    networks: [ "microservices" ]
+      - "9101:9100"
+    networks: ["microservices"]
 
   grafana:
     container_name: grafana_container
     restart: always
     image: grafana/grafana
     ports:
-      - '3005:3000'
-    networks: [ "microservices" ]
+      - "3005:3000"
+    networks: ["microservices"]
 
   microservices_postgesql:
     image: postgres:13-alpine
@@ -44,7 +44,7 @@ services:
     command: -p 5432
     volumes:
       - ./.data/microservices_pgdata:/var/lib/postgresql/data
-    networks: [ "microservices" ]
+    networks: ["microservices"]
 
   redis:
     image: redis/redis-stack:latest
@@ -53,7 +53,7 @@ services:
     ports:
       - "6379:6379"
       - "8801:8001"
-    networks: [ "microservices" ]
+    networks: ["microservices"]
 
   zoo1:
     image: confluentinc/cp-zookeeper:7.3.2
@@ -64,7 +64,7 @@ services:
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
-    networks: [ "microservices" ]
+    networks: ["microservices"]
 
   kafka1:
     image: confluentinc/cp-kafka:7.3.2
@@ -75,7 +75,7 @@ services:
       - "9999:9999"
     environment:
       KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: 'zoo1:2181'
+      KAFKA_ZOOKEEPER_CONNECT: "zoo1:2181"
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka1:29092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
@@ -83,7 +83,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
     depends_on:
       - zoo1
-    networks: [ "microservices" ]
+    networks: ["microservices"]
 
   mongodb:
     image: mongo:latest
@@ -96,7 +96,7 @@ services:
       - "27017:27017"
     volumes:
       - mongodb_data_container:/data/db
-    networks: [ "microservices" ]
+    networks: ["microservices"]
 
   jaeger:
     container_name: jaeger_container
@@ -113,7 +113,7 @@ services:
       - "14268:14268"
       - "14250:14250"
       - "9411:9411"
-    networks: [ "microservices" ]
+    networks: ["microservices"]
 
 volumes:
   mongodb_data_container:

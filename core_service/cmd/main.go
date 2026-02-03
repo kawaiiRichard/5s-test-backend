@@ -2,7 +2,6 @@ package main
 
 import (
 	"flag"
-	"fmt"
 	"log"
 	"os"
 
@@ -24,16 +23,15 @@ func main() {
 	appLogger.InitLogger()
 	appLogger.WithName("coreService")
 
-	s := server.NewServer(appLogger, cfg)
-	appLogger.Fatal(s.Run())
+	s := server.NewServer(appLogger, cfg) 
+	
+	appLogger.Fatal(s.Run()) 
 }
 
 func init() {
-	//init env
 	if err := godotenv.Load(); err != nil {
-		os.Chdir("../../")
-		if err := godotenv.Load(); err != nil {
-			fmt.Printf("No .env file found")
+		if err := os.Chdir("../../"); err == nil {
+			_ = godotenv.Load()
 		}
 	}
 }
