@@ -24,7 +24,7 @@ func init() {
 }
 
 type WeatherConfig struct {
-	APIKey string `mapstructure:"weather_api_key" env:"WEATHER_API_KEY"`
+	APIKey string `mapstructure:"api_key" env:"WEATHER_API_KEY"`
 }
 
 type Config struct {

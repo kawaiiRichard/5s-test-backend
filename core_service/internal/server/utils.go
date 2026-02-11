@@ -11,6 +11,7 @@ import (
 	"github.com/labstack/echo/v4/middleware"
 	"github.com/pkg/errors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
+	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/commands"
 	"github.com/testovoleg/5s-microservice-template/pkg/constants"
 	kafkaClient "github.com/testovoleg/5s-microservice-template/pkg/kafka"
 )
@@ -75,7 +76,7 @@ func (s *server) runHTTPAndHealthCheck(ctx context.Context) {
 		},
 	}))
 
-	// 1. Health check endpoints
+	// Health check endpoints
 	health := healthcheck.NewHandler()
 	health.AddLivenessCheck(s.cfg.ServiceName, healthcheck.AsyncWithContext(ctx, func() error {
 		return nil
@@ -97,32 +98,34 @@ func (s *server) runHTTPAndHealthCheck(ctx context.Context) {
 	e.GET(s.cfg.Probes.ReadinessPath, echo.WrapHandler(health))
 	e.GET(s.cfg.Probes.LivenessPath, echo.WrapHandler(health))
 
-	// 2. Weather HTTP endpoint
+	// Weather HTTP endpoint - теперь вызывает команду через общий сервис
 	e.GET("/weather", func(c echo.Context) error {
 		city := c.QueryParam("city")
 		country := c.QueryParam("country_code")
 		
-		// TODO: Вызовите настоящий weather service через gRPC
-		// Пока тестовый ответ
-		return c.JSON(http.StatusOK, map[string]interface{}{
-			"city":    city,
-			"country": country,
-			"temp":    "25°C",
-			"source":  "core_service HTTP API",
-			"status":  "OK",
-		})
+		if city == "" || country == "" {
+			return c.JSON(http.StatusBadRequest, map[string]string{
+				"error": "city and country_code are required",
+			})
+		}
+
+		// Используем команду через общий сервис
+		weather, err := s.svc.Commands.GetWeather.Handle(
+			c.Request().Context(),
+			commands.NewGetWeatherCommand(city, country),
+		)
+		
+		if err != nil {
+			s.log.Errorf("Failed to get weather: %v", err)
+			return c.JSON(http.StatusInternalServerError, map[string]string{
+				"error": err.Error(),
+			})
+		}
+
+		return c.JSON(http.StatusOK, weather)
 	})
 
-	// 3. Другие API endpoints можно добавить здесь
-	e.GET("/", func(c echo.Context) error {
-		return c.JSON(http.StatusOK, map[string]string{
-			"service": s.cfg.ServiceName,
-			"status":  "running",
-			"version": "1.0.0",
-		})
-	})
-
-	// 4. Metrics если нужно
+	// Metrics
 	if s.cfg.Probes.PrometheusPath != "" && s.cfg.Probes.PrometheusPort != "" {
 		metricsServer := echo.New()
 		go func() {

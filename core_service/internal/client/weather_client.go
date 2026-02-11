@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 
@@ -29,24 +30,62 @@ func NewWeatherAPIClient(apiKey string, logger logger.Logger) *WeatherAPIClient 
 
 func (c *WeatherAPIClient) GetWeather(ctx context.Context, city, countryCode string) (*models.Weather, error) {
 	city = strings.ReplaceAll(city, " ", "%20")
-	countryCode = strings.ToUpper(strings.TrimSpace(countryCode))
-
-	url := fmt.Sprintf("%s/weather?q=%s,%s&appid=%s&units=metric", c.baseURL, city, countryCode, c.apiKey)
-
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	if err != nil {
-		return nil, err
+    countryCode = strings.ToUpper(strings.TrimSpace(countryCode))
+    
+    url := fmt.Sprintf("%s/weather?q=%s,%s&appid=%s&units=metric", 
+        c.baseURL, city, countryCode, c.apiKey)
+    
+    // ✅ ЛОГИРУЕМ URL ДЛЯ ОТЛАДКИ
+    // c.logger.Infof("🔍 WEATHER API REQUEST URL: %s", url)
+    // c.logger.Infof("🔍 API KEY LENGTH: %d", len(c.apiKey))
+    // c.logger.Infof("🔍 API KEY PREFIX: %s...", c.apiKey[:5])
+    
+	c.logger.Infof("🔍 API KEY LENGTH: %d", len(c.apiKey))
+	if len(c.apiKey) > 0 {
+		c.logger.Infof("🔍 API KEY PREFIX: %s...", c.apiKey[:5])
+	} else {
+		c.logger.Infof("🔍 API KEY PREFIX: EMPTY!")
 	}
 
-	resp, err := c.httpClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
+    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+    if err != nil {
+        return nil, err
+    }
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("weather API error: %d", resp.StatusCode)
-	}
+    resp, err := c.httpClient.Do(req)
+    if err != nil {
+        return nil, err
+    }
+    defer resp.Body.Close()
+
+    // ✅ ЛОГИРУЕМ СТАТУС ОТВЕТА
+    c.logger.Infof("🔍 WEATHER API RESPONSE STATUS: %d", resp.StatusCode)
+
+    if resp.StatusCode != http.StatusOK {
+        // ✅ ЛОГИРУЕМ ТЕЛО ОТВЕТА ПРИ ОШИБКЕ
+        bodyBytes, _ := io.ReadAll(resp.Body)
+        c.logger.Errorf("🔍 WEATHER API ERROR BODY: %s", string(bodyBytes))
+        return nil, fmt.Errorf("weather API error: %d - %s", resp.StatusCode, string(bodyBytes))
+    }
+	// city = strings.ReplaceAll(city, " ", "%20")
+	// countryCode = strings.ToUpper(strings.TrimSpace(countryCode))
+
+	// url := fmt.Sprintf("%s/weather?q=%s,%s&appid=%s&units=metric", c.baseURL, city, countryCode, c.apiKey)
+
+	// req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	// if err != nil {
+	// 	return nil, err
+	// }
+
+	// resp, err := c.httpClient.Do(req)
+	// if err != nil {
+	// 	return nil, err
+	// }
+	// defer resp.Body.Close()
+
+	// if resp.StatusCode != http.StatusOK {
+	// 	return nil, fmt.Errorf("weather API error: %d", resp.StatusCode)
+	// }
 
 	var result struct {
 		Name string `json:"name"`

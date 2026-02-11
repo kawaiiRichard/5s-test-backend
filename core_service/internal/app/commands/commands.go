@@ -10,14 +10,16 @@ type Commands struct {
 	InvoiceHandlersList InvoiceHandlersListCmdHandler
 	UpdateProduct       UpdateProductCmdHandler
 	DeleteProduct       DeleteProductCmdHandler
+	GetWeather          GetWeatherCmdHandler 
 }
 
 func NewCommands(
 	invoiceHandlersList InvoiceHandlersListCmdHandler,
 	updateProduct UpdateProductCmdHandler,
 	deleteProduct DeleteProductCmdHandler,
+	getWeather GetWeatherCmdHandler,
 ) *Commands {
-	return &Commands{InvoiceHandlersList: invoiceHandlersList, UpdateProduct: updateProduct, DeleteProduct: deleteProduct}
+	return &Commands{InvoiceHandlersList: invoiceHandlersList, UpdateProduct: updateProduct, DeleteProduct: deleteProduct, GetWeather: getWeather}
 }
 
 type InvoiceHandlersListCommand struct{}

@@ -20,7 +20,7 @@ services:
       - MONGO_URI=mongodb://host.docker.internal:27017
       - JAEGER_HOST=host.docker.internal:6831
       - KAFKA_BROKERS=host.docker.internal:9092
-      - core_service=core_service:5003
+      - CORE_SERVICE=core_service:5002
     depends_on:
       - redis
       # - prometheus
@@ -58,55 +58,6 @@ services:
       - microservices_postgesql
       - zoo1
       - kafka1
-    networks: ["microservices"]
-
-  #  writer_service:
-  #   container_name: writer_service
-  #   build:
-  #     context: .
-  #     dockerfile: .docker/writer_service.Dockerfile
-  #   ports:
-  #     - "5002:5002"
-  #     - "3002:3002"
-  #     - "8002:8002"
-  #   volumes:
-  #     - ./:/app
-  #   restart: always
-  #   environment:
-  #     - POSTGRES_HOST=host.docker.internal
-  #     - POSTGRES_PORT=5432
-  #     - REDIS_ADDR=host.docker.internal:6379
-  #     - MONGO_URI=mongodb://host.docker.internal:27017
-  #     - JAEGER_HOST=host.docker.internal:6831
-  #     - KAFKA_BROKERS=host.docker.internal:9092
-  #   depends_on:
-  #     - redis
-  #     # - prometheus
-  #     - grafana
-  #     - jaeger
-  #     - microservices_postgesql
-  #     - mongodb
-  #     - zoo1
-  #     - kafka1
-  #   networks: ["microservices"]
-
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: prometheus
-    ports:
-      - "9090:9090"
-    command:
-      - --config.file=/etc/prometheus/prometheus.yml
-    volumes:
-      - ./.data/monitoring/prometheus_docker.yml:/etc/prometheus/prometheus.yml:ro
-    networks: ["microservices"]
-
-  node_exporter:
-    container_name: node_exporter_container
-    restart: always
-    image: prom/node-exporter
-    ports:
-      - "9101:9100"
     networks: ["microservices"]
 
   grafana:

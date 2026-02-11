@@ -3,23 +3,27 @@ package grpc
 import (
 	"context"
 
+	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/commands"
 	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/service"
 	pb "github.com/testovoleg/5s-microservice-template/core_service/proto"
 )
 
 type WeatherHandler struct {
 	pb.UnimplementedWeatherServiceServer
-	weatherService *service.WeatherService
+	service *service.Service 
 }
 
-func NewWeatherHandler(weatherService *service.WeatherService) *WeatherHandler {
+func NewWeatherHandler(service *service.Service) *WeatherHandler {
 	return &WeatherHandler{
-		weatherService: weatherService,
+		service: service,
 	}
 }
 
 func (h *WeatherHandler) GetWeather(ctx context.Context, req *pb.GetWeatherRequest) (*pb.GetWeatherResponse, error) {
-	weather, err := h.weatherService.GetWeather(ctx, req.City, req.CountryCode)
+	weather, err := h.service.Commands.GetWeather.Handle(
+		ctx,
+		commands.NewGetWeatherCommand(req.City, req.CountryCode),
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -29,5 +33,7 @@ func (h *WeatherHandler) GetWeather(ctx context.Context, req *pb.GetWeatherReque
 		CountryCode: weather.CountryCode,
 		Temperature: weather.Temperature,
 		Condition:   weather.Condition,
+		Humidity:    int32(weather.Humidity),
+		WindSpeed:   weather.WindSpeed,
 	}, nil
 }

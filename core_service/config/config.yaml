@@ -66,6 +66,6 @@ keycloak:
   storageApiUrl: "https://api.5systems.ru/storage/v1"
 weather:
   api_key: "${WEATHER_API_KEY}"
-  base_url: "https://my.meteoblue.com/packages/basic-1h_basic-day"
+  base_url: "https://api.openweathermap.org/data/2.5"
   cache_ttl_minutes: 30
   timeout_seconds: 10

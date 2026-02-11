@@ -45,32 +45,21 @@ type server struct {
 	kafkaConn      *kafka.Conn
 	im             interceptors.InterceptorManager
 	redisClient    redis.UniversalClient
-	svc            *service.Service
+	svc            *service.Service 
 	metrics        *metrics.CoreServiceMetrics
 	keycloakClient *gocloak.GoCloak
 	grpcServer     *grpc.Server
 	grpcListener   net.Listener
-	weatherService *service.WeatherService
+	weatherClient  *client.WeatherAPIClient 
 }
 
 func NewServer(log logger.Logger, cfg *config.Config) *server {
 	return &server{log: log, cfg: cfg, v: validator.New()}
 }
 
-func (s *server) initServices() {
-	// Инициализация Weather Service
-	weatherClient := client.NewWeatherAPIClient(s.cfg.Weather.APIKey, s.log)
-	s.weatherService = service.NewWeatherService(weatherClient, s.log)
-}
-
-func (s *server) registerWeatherService() {
-	if s.weatherService == nil {
-		s.initServices()
-	}
-	
-	weatherHandler := service.NewWeatherHandler(s.weatherService, s.log)
-	weatherpb.RegisterWeatherServiceServer(s.grpcServer, weatherHandler)
-	s.log.Info("WeatherService registered successfully")
+func (s *server) initClients() {
+	// Инициализируем только клиенты, не сервисы
+	s.weatherClient = client.NewWeatherAPIClient(s.cfg.Weather.APIKey, s.log)
 }
 
 func (s *server) Run() error {
@@ -80,7 +69,7 @@ func (s *server) Run() error {
 	// Инициализация
 	s.im = interceptors.NewInterceptorManager(s.log)
 	s.metrics = metrics.NewCoreServiceMetrics(s.cfg)
-	s.initServices()
+	s.initClients() // Переименовали
 
 	// Redis
 	s.redisClient = redisClient.NewUniversalRedisClient(s.cfg.Redis)
@@ -90,10 +79,12 @@ func (s *server) Run() error {
 	// Keycloak
 	s.keycloakClient = gocloak.NewClient(s.cfg.Keycloak.Host)
 
-	// Репозитории и сервисы
+	// Репозитории
 	redisRepo := repository.NewRedisRepository(s.log, s.cfg, s.redisClient)
 	cloakRepo := repository.NewIDMRepository(s.log, s.cfg, s.keycloakClient)
-	s.svc = service.NewAppService(s.log, s.cfg, redisRepo, cloakRepo)
+
+	// Общий сервис с командами - передаем weatherClient
+	s.svc = service.NewAppService(s.log, s.cfg, redisRepo, cloakRepo, s.weatherClient)
 
 	// Kafka
 	s.log.Info("Starting Reader Kafka consumers")
@@ -125,8 +116,12 @@ func (s *server) Run() error {
 		return errors.Wrap(err, "newCoreGrpcServer")
 	}
 	s.grpcServer = grpcServer
-	s.registerWeatherService()
-	s.grpcListener = listener	
+	s.grpcListener = listener
+
+	// Регистрируем WeatherService через правильный хендлер
+	weatherHandler := coreGrpc.NewWeatherHandler(s.svc) // Передаем общий сервис
+	weatherpb.RegisterWeatherServiceServer(s.grpcServer, weatherHandler)
+	s.log.Info("WeatherService registered successfully")
 
 	// Запуск gRPC сервера
 	go func() {
