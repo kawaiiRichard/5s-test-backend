@@ -58,18 +58,16 @@ func NewServer(log logger.Logger, cfg *config.Config) *server {
 }
 
 func (s *server) initClients() {
-	// Инициализируем только клиенты, не сервисы
-	s.weatherClient = client.NewWeatherAPIClient(s.cfg.Weather.APIKey, s.log)
+	s.weatherClient = client.NewWeatherAPIClient(s.cfg.Weather.APIKey, s.cfg.Weather.BaseURL, s.log)
 }
 
 func (s *server) Run() error {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGINT)
 	defer cancel()
 
-	// Инициализация
 	s.im = interceptors.NewInterceptorManager(s.log)
 	s.metrics = metrics.NewCoreServiceMetrics(s.cfg)
-	s.initClients() // Переименовали
+	s.initClients() 
 
 	// Redis
 	s.redisClient = redisClient.NewUniversalRedisClient(s.cfg.Redis)

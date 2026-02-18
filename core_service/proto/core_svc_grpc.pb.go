@@ -72,16 +72,15 @@ func (c *coreServiceClient) DeleteProductByID(ctx context.Context, in *DeletePro
 }
 
 // CoreServiceServer is the server API for CoreService service.
-// All implementations must embed UnimplementedCoreServiceServer
+// All implementations should embed UnimplementedCoreServiceServer
 // for forward compatibility.
 type CoreServiceServer interface {
 	InvoiceHandlersList(context.Context, *InvoiceHandlersListReq) (*InvoiceHandlersListRes, error)
 	UpdateProduct(context.Context, *UpdateProductReq) (*UpdateProductRes, error)
 	DeleteProductByID(context.Context, *DeleteProductByIdReq) (*DeleteProductByIdRes, error)
-	mustEmbedUnimplementedCoreServiceServer()
 }
 
-// UnimplementedCoreServiceServer must be embedded to have
+// UnimplementedCoreServiceServer should be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
@@ -97,8 +96,7 @@ func (UnimplementedCoreServiceServer) UpdateProduct(context.Context, *UpdateProd
 func (UnimplementedCoreServiceServer) DeleteProductByID(context.Context, *DeleteProductByIdReq) (*DeleteProductByIdRes, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteProductByID not implemented")
 }
-func (UnimplementedCoreServiceServer) mustEmbedUnimplementedCoreServiceServer() {}
-func (UnimplementedCoreServiceServer) testEmbeddedByValue()                     {}
+func (UnimplementedCoreServiceServer) testEmbeddedByValue() {}
 
 // UnsafeCoreServiceServer may be embedded to opt out of forward compatibility for this service.
 // Use of this interface is not recommended, as added methods to CoreServiceServer will

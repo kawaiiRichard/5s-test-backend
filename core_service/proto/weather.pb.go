@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v6.33.4
-// source: weather.proto
+// source: core_service/proto/weather.proto
 
 package coreService
 
@@ -31,7 +31,7 @@ type GetWeatherRequest struct {
 
 func (x *GetWeatherRequest) Reset() {
 	*x = GetWeatherRequest{}
-	mi := &file_weather_proto_msgTypes[0]
+	mi := &file_core_service_proto_weather_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -43,7 +43,7 @@ func (x *GetWeatherRequest) String() string {
 func (*GetWeatherRequest) ProtoMessage() {}
 
 func (x *GetWeatherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_proto_msgTypes[0]
+	mi := &file_core_service_proto_weather_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -56,7 +56,7 @@ func (x *GetWeatherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWeatherRequest.ProtoReflect.Descriptor instead.
 func (*GetWeatherRequest) Descriptor() ([]byte, []int) {
-	return file_weather_proto_rawDescGZIP(), []int{0}
+	return file_core_service_proto_weather_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *GetWeatherRequest) GetCity() string {
@@ -87,7 +87,7 @@ type GetWeatherResponse struct {
 
 func (x *GetWeatherResponse) Reset() {
 	*x = GetWeatherResponse{}
-	mi := &file_weather_proto_msgTypes[1]
+	mi := &file_core_service_proto_weather_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -99,7 +99,7 @@ func (x *GetWeatherResponse) String() string {
 func (*GetWeatherResponse) ProtoMessage() {}
 
 func (x *GetWeatherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_proto_msgTypes[1]
+	mi := &file_core_service_proto_weather_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -112,7 +112,7 @@ func (x *GetWeatherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWeatherResponse.ProtoReflect.Descriptor instead.
 func (*GetWeatherResponse) Descriptor() ([]byte, []int) {
-	return file_weather_proto_rawDescGZIP(), []int{1}
+	return file_core_service_proto_weather_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *GetWeatherResponse) GetCity() string {
@@ -157,11 +157,11 @@ func (x *GetWeatherResponse) GetWindSpeed() float64 {
 	return 0
 }
 
-var File_weather_proto protoreflect.FileDescriptor
+var File_core_service_proto_weather_proto protoreflect.FileDescriptor
 
-const file_weather_proto_rawDesc = "" +
+const file_core_service_proto_weather_proto_rawDesc = "" +
 	"\n" +
-	"\rweather.proto\x12\aweather\"J\n" +
+	" core_service/proto/weather.proto\x12\aweather\"J\n" +
 	"\x11GetWeatherRequest\x12\x12\n" +
 	"\x04city\x18\x01 \x01(\tR\x04city\x12!\n" +
 	"\fcountry_code\x18\x02 \x01(\tR\vcountryCode\"\xc6\x01\n" +
@@ -178,23 +178,23 @@ const file_weather_proto_rawDesc = "" +
 	"GetWeather\x12\x1a.weather.GetWeatherRequest\x1a\x1b.weather.GetWeatherResponseB\x10Z\x0e./;coreServiceb\x06proto3"
 
 var (
-	file_weather_proto_rawDescOnce sync.Once
-	file_weather_proto_rawDescData []byte
+	file_core_service_proto_weather_proto_rawDescOnce sync.Once
+	file_core_service_proto_weather_proto_rawDescData []byte
 )
 
-func file_weather_proto_rawDescGZIP() []byte {
-	file_weather_proto_rawDescOnce.Do(func() {
-		file_weather_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_weather_proto_rawDesc), len(file_weather_proto_rawDesc)))
+func file_core_service_proto_weather_proto_rawDescGZIP() []byte {
+	file_core_service_proto_weather_proto_rawDescOnce.Do(func() {
+		file_core_service_proto_weather_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_core_service_proto_weather_proto_rawDesc), len(file_core_service_proto_weather_proto_rawDesc)))
 	})
-	return file_weather_proto_rawDescData
+	return file_core_service_proto_weather_proto_rawDescData
 }
 
-var file_weather_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_weather_proto_goTypes = []any{
+var file_core_service_proto_weather_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_core_service_proto_weather_proto_goTypes = []any{
 	(*GetWeatherRequest)(nil),  // 0: weather.GetWeatherRequest
 	(*GetWeatherResponse)(nil), // 1: weather.GetWeatherResponse
 }
-var file_weather_proto_depIdxs = []int32{
+var file_core_service_proto_weather_proto_depIdxs = []int32{
 	0, // 0: weather.WeatherService.GetWeather:input_type -> weather.GetWeatherRequest
 	1, // 1: weather.WeatherService.GetWeather:output_type -> weather.GetWeatherResponse
 	1, // [1:2] is the sub-list for method output_type
@@ -204,26 +204,26 @@ var file_weather_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_weather_proto_init() }
-func file_weather_proto_init() {
-	if File_weather_proto != nil {
+func init() { file_core_service_proto_weather_proto_init() }
+func file_core_service_proto_weather_proto_init() {
+	if File_core_service_proto_weather_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_weather_proto_rawDesc), len(file_weather_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_core_service_proto_weather_proto_rawDesc), len(file_core_service_proto_weather_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_weather_proto_goTypes,
-		DependencyIndexes: file_weather_proto_depIdxs,
-		MessageInfos:      file_weather_proto_msgTypes,
+		GoTypes:           file_core_service_proto_weather_proto_goTypes,
+		DependencyIndexes: file_core_service_proto_weather_proto_depIdxs,
+		MessageInfos:      file_core_service_proto_weather_proto_msgTypes,
 	}.Build()
-	File_weather_proto = out.File
-	file_weather_proto_goTypes = nil
-	file_weather_proto_depIdxs = nil
+	File_core_service_proto_weather_proto = out.File
+	file_core_service_proto_weather_proto_goTypes = nil
+	file_core_service_proto_weather_proto_depIdxs = nil
 }

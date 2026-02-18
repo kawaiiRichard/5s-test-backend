@@ -24,8 +24,15 @@ func init() {
 }
 
 type WeatherConfig struct {
-	APIKey string `mapstructure:"api_key" env:"WEATHER_API_KEY"`
+	APIKey       string `mapstructure:"api_key" env:"WEATHER_API_KEY"`
+	BaseURL      string `mapstructure:"base_url"`          
+	CacheTTL     int    `mapstructure:"cache_ttl_minutes"` 
+	Timeout      int    `mapstructure:"timeout_seconds"`   
 }
+
+// type WeatherConfig struct {
+// 	APIKey string `mapstructure:"api_key" env:"WEATHER_API_KEY"`
+// }
 
 type Config struct {
 	ServiceName     string              `mapstructure:"serviceName"`

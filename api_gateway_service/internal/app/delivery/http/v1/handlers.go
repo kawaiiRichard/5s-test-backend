@@ -11,6 +11,7 @@ import (
 	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/dto"
 	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/metrics"
 	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/middlewares"
+	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
 	httpErrors "github.com/testovoleg/5s-microservice-template/pkg/http_errors"
 	"github.com/testovoleg/5s-microservice-template/pkg/logger"
 	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
@@ -84,4 +85,45 @@ func (h *appHandlers) traceErr(span trace.Span, err error) {
 	span.SetStatus(codes.Error, "operation in api_gateway failed")
 	span.RecordError(err)
 	h.metrics.ErrorHttpRequests.Inc()
+}
+
+// @Summary Get weather forecast
+// @Description Get current weather for a city using OpenWeatherMap API
+// @Tags weather
+// @Accept json
+// @Produce json
+// @Param city query string true "City name" default(Moscow)
+// @Param country_code query string false "Country code (ISO 3166)" default(RU)
+// @Success 200 {object} coreService.GetWeatherResponse
+// @Failure 400 {object} object{code=int,message=string} "City parameter is required"
+// @Failure 500 {object} object{code=int,message=string} "Failed to fetch weather data"
+// @Router /weather [get]
+func (h *appHandlers) GetWeather() echo.HandlerFunc {
+	return func(c echo.Context) error {
+		ctx, span := tracing.StartHttpServerTracerSpan(c, "appHandlers.GetWeather")
+		defer span.End()
+
+		city := c.QueryParam("city")
+		if city == "" {
+			err := httpErrors.NewBadRequestError(c, "city parameter is required", h.cfg.Http.DebugErrorsResponse)
+			h.log.Error("city parameter is required", err)
+			h.traceErr(span, err)
+			return httpErrors.ErrorCtxResponse(c, err, h.cfg.Http.DebugErrorsResponse)
+		}
+
+		countryCode := c.QueryParam("country_code")
+
+		weather, err := h.svc.GetWeather(ctx, &coreService.GetWeatherRequest{
+			City:        city,
+			CountryCode: countryCode,
+		})
+		if err != nil {
+			h.log.Error("Failed to get weather", err)
+			h.traceErr(span, err)
+			return httpErrors.ErrorCtxResponse(c, err, h.cfg.Http.DebugErrorsResponse)
+		}
+
+		h.metrics.SuccessHttpRequests.Inc()
+		return c.JSON(http.StatusOK, weather)
+	}
 }

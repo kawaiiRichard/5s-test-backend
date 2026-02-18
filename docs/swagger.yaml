@@ -1,4 +1,20 @@
+basePath: /v1
 definitions:
+  coreService.GetWeatherResponse:
+    properties:
+      city:
+        type: string
+      condition:
+        type: string
+      country_code:
+        type: string
+      humidity:
+        type: integer
+      temperature:
+        type: number
+      wind_speed:
+        type: number
+    type: object
   dto.InvoiceHandlerDto:
     properties:
       description:
@@ -10,11 +26,15 @@ definitions:
       version:
         type: string
     type: object
+host: localhost:5001
 info:
   contact:
     email: o.testov@5systems.ru
     name: Oleg Testov
     url: https://github.com/testovoleg
+  description: 5Systems API Gateway
+  title: API Gateway Service
+  version: "1.0"
 paths:
   /invoice/handler/list:
     get:
@@ -33,6 +53,53 @@ paths:
       summary: List of current invoice handlers
       tags:
       - Invoices
+  /weather:
+    get:
+      consumes:
+      - application/json
+      description: Get current weather for a city using OpenWeatherMap API
+      parameters:
+      - default: Moscow
+        description: City name
+        in: query
+        name: city
+        required: true
+        type: string
+      - default: RU
+        description: Country code (ISO 3166)
+        in: query
+        name: country_code
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/coreService.GetWeatherResponse'
+        "400":
+          description: City parameter is required
+          schema:
+            properties:
+              code:
+                type: integer
+              message:
+                type: string
+            type: object
+        "500":
+          description: Failed to fetch weather data
+          schema:
+            properties:
+              code:
+                type: integer
+              message:
+                type: string
+            type: object
+      summary: Get weather forecast
+      tags:
+      - weather
+schemes:
+- http
 securityDefinitions:
   BearerToken:
     description: 'Bearer token. Example: ''Bearer xxxxxxxxxxxxxxxx'''

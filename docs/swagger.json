@@ -1,12 +1,20 @@
 {
+    "schemes": [
+        "http"
+    ],
     "swagger": "2.0",
     "info": {
+        "description": "5Systems API Gateway",
+        "title": "API Gateway Service",
         "contact": {
             "name": "Oleg Testov",
             "url": "https://github.com/testovoleg",
             "email": "o.testov@5systems.ru"
-        }
+        },
+        "version": "1.0"
     },
+    "host": "localhost:5001",
+    "basePath": "/v1",
     "paths": {
         "/invoice/handler/list": {
             "get": {
@@ -33,9 +41,100 @@
                     }
                 }
             }
+        },
+        "/weather": {
+            "get": {
+                "description": "Get current weather for a city using OpenWeatherMap API",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "weather"
+                ],
+                "summary": "Get weather forecast",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "Moscow",
+                        "description": "City name",
+                        "name": "city",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "string",
+                        "default": "RU",
+                        "description": "Country code (ISO 3166)",
+                        "name": "country_code",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/coreService.GetWeatherResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "City parameter is required",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "integer"
+                                },
+                                "message": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed to fetch weather data",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "integer"
+                                },
+                                "message": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
+        "coreService.GetWeatherResponse": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string"
+                },
+                "condition": {
+                    "type": "string"
+                },
+                "country_code": {
+                    "type": "string"
+                },
+                "humidity": {
+                    "type": "integer"
+                },
+                "temperature": {
+                    "type": "number"
+                },
+                "wind_speed": {
+                    "type": "number"
+                }
+            }
+        },
         "dto.InvoiceHandlerDto": {
             "type": "object",
             "properties": {

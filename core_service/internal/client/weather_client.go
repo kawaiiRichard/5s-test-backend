@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/testovoleg/5s-microservice-template/core_service/internal/models"
 	"github.com/testovoleg/5s-microservice-template/pkg/logger"
@@ -19,73 +20,46 @@ type WeatherAPIClient struct {
 	logger     logger.Logger
 }
 
-func NewWeatherAPIClient(apiKey string, logger logger.Logger) *WeatherAPIClient {
+func NewWeatherAPIClient(apiKey, baseURL string, logger logger.Logger) *WeatherAPIClient {
 	return &WeatherAPIClient{
-		apiKey:     apiKey,
-		baseURL:    "https://api.openweathermap.org/data/2.5",
-		httpClient: &http.Client{},
+		apiKey:     strings.TrimSpace(apiKey), 
+		baseURL:    strings.TrimSpace(baseURL), 
+		httpClient: &http.Client{Timeout: 10 * time.Second},
 		logger:     logger,
 	}
 }
 
 func (c *WeatherAPIClient) GetWeather(ctx context.Context, city, countryCode string) (*models.Weather, error) {
-	city = strings.ReplaceAll(city, " ", "%20")
-    countryCode = strings.ToUpper(strings.TrimSpace(countryCode))
-    
-    url := fmt.Sprintf("%s/weather?q=%s,%s&appid=%s&units=metric", 
-        c.baseURL, city, countryCode, c.apiKey)
-    
-    // ✅ ЛОГИРУЕМ URL ДЛЯ ОТЛАДКИ
-    // c.logger.Infof("🔍 WEATHER API REQUEST URL: %s", url)
-    // c.logger.Infof("🔍 API KEY LENGTH: %d", len(c.apiKey))
-    // c.logger.Infof("🔍 API KEY PREFIX: %s...", c.apiKey[:5])
-    
-	c.logger.Infof("🔍 API KEY LENGTH: %d", len(c.apiKey))
-	if len(c.apiKey) > 0 {
-		c.logger.Infof("🔍 API KEY PREFIX: %s...", c.apiKey[:5])
-	} else {
-		c.logger.Infof("🔍 API KEY PREFIX: EMPTY!")
+	city = strings.TrimSpace(city)
+	countryCode = strings.ToUpper(strings.TrimSpace(countryCode))
+
+	url := fmt.Sprintf("%s/weather?q=%s,%s&appid=%s&units=metric",
+		c.baseURL, 
+		city,
+		countryCode,
+		c.apiKey,
+	)
+
+	c.logger.Infof("🔍 Weather API request: city=%s, country=%s", city, countryCode)
+	c.logger.Debugf("🔍 Full URL (truncated key): %s&appid=%s...", c.baseURL, c.apiKey[:5])
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-    if err != nil {
-        return nil, err
-    }
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("failed to execute request: %w", err)
+	}
+	defer resp.Body.Close()
 
-    resp, err := c.httpClient.Do(req)
-    if err != nil {
-        return nil, err
-    }
-    defer resp.Body.Close()
+	bodyBytes, _ := io.ReadAll(resp.Body)
+	c.logger.Infof("🔍 Weather API response: status=%d, body=%s", resp.StatusCode, string(bodyBytes))
 
-    // ✅ ЛОГИРУЕМ СТАТУС ОТВЕТА
-    c.logger.Infof("🔍 WEATHER API RESPONSE STATUS: %d", resp.StatusCode)
-
-    if resp.StatusCode != http.StatusOK {
-        // ✅ ЛОГИРУЕМ ТЕЛО ОТВЕТА ПРИ ОШИБКЕ
-        bodyBytes, _ := io.ReadAll(resp.Body)
-        c.logger.Errorf("🔍 WEATHER API ERROR BODY: %s", string(bodyBytes))
-        return nil, fmt.Errorf("weather API error: %d - %s", resp.StatusCode, string(bodyBytes))
-    }
-	// city = strings.ReplaceAll(city, " ", "%20")
-	// countryCode = strings.ToUpper(strings.TrimSpace(countryCode))
-
-	// url := fmt.Sprintf("%s/weather?q=%s,%s&appid=%s&units=metric", c.baseURL, city, countryCode, c.apiKey)
-
-	// req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	// if err != nil {
-	// 	return nil, err
-	// }
-
-	// resp, err := c.httpClient.Do(req)
-	// if err != nil {
-	// 	return nil, err
-	// }
-	// defer resp.Body.Close()
-
-	// if resp.StatusCode != http.StatusOK {
-	// 	return nil, fmt.Errorf("weather API error: %d", resp.StatusCode)
-	// }
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("weather API error: %d - %s", resp.StatusCode, string(bodyBytes))
+	}
 
 	var result struct {
 		Name string `json:"name"`
@@ -104,8 +78,8 @@ func (c *WeatherAPIClient) GetWeather(ctx context.Context, city, countryCode str
 		} `json:"wind"`
 	}
 
-	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
-		return nil, err
+	if err := json.Unmarshal(bodyBytes, &result); err != nil {
+		return nil, fmt.Errorf("failed to parse response: %w", err)
 	}
 
 	if len(result.Weather) == 0 {
@@ -121,4 +95,3 @@ func (c *WeatherAPIClient) GetWeather(ctx context.Context, city, countryCode str
 		WindSpeed:   result.Wind.Speed,
 	}, nil
 }
-

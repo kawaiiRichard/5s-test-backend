@@ -46,7 +46,7 @@ type Http struct {
 }
 
 type Grpc struct {
-	CoreServicePort string `mapstructure:"coreServicePort"`
+	CoreServicePort string `yaml:"coreServiceAddress" env:"CORE_SERVICE"`
 }
 
 type KafkaTopics struct {

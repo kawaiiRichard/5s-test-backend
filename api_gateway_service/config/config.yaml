@@ -1,6 +1,6 @@
 serviceName: api_gateway_service
 grpc:
-  coreServicePort: :5002
+  coreServicePort: core_service:5002
 http:
   port: :5001
   development: true

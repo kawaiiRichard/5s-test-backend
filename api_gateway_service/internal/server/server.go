@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-playground/validator"
 	"github.com/labstack/echo/v4"
+	echoSwagger "github.com/swaggo/echo-swagger"
 	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
 	v1 "github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/app/delivery/http/v1"
 	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/app/service"
@@ -45,17 +46,24 @@ func (s *server) Run() error {
 	s.im = interceptors.NewInterceptorManager(s.log)
 	s.m = metrics.NewApiGatewayMetrics(s.cfg)
 
+	// Swagger UI на корневом уровне (до всех групп маршрутов)
+	s.echo.GET("/swagger/*", echoSwagger.WrapHandler)
+
 	coreServiceConn, err := client.NewcoreServiceConn(ctx, s.cfg, s.im)
 	if err != nil {
 		return err
 	}
-	defer coreServiceConn.Close() // nolint: errcheck
+	defer coreServiceConn.Close()
+
+	// Создаём ОБА клиента из одного соединения
 	csClient := coreService.NewCoreServiceClient(coreServiceConn)
+	weatherClient := coreService.NewWeatherServiceClient(coreServiceConn) // ← КЛИЕНТ ДЛЯ ПОГОДЫ
 
 	kafkaProducer := kafka.NewProducer(s.log, s.cfg.Kafka.Brokers)
-	defer kafkaProducer.Close() // nolint: errcheck
+	defer kafkaProducer.Close()
 
-	s.svc = service.NewAppService(s.log, s.cfg, kafkaProducer, csClient)
+	// Передаём оба клиента в сервис
+	s.svc = service.NewAppService(s.log, s.cfg, kafkaProducer, csClient, weatherClient)
 
 	appHandlers := v1.NewAppHandlers(s.echo.Group(s.cfg.Http.V1Path), s.log, s.mw, s.cfg, s.svc, s.v, s.m)
 	appHandlers.MapRoutes()
