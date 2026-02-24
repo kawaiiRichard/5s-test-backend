@@ -5,9 +5,9 @@ import (
 	"time"
 
 	grpc_retry "github.com/grpc-ecosystem/go-grpc-middleware/retry"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/interceptors"
 	"github.com/pkg/errors"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/config"
-	"github.com/testovoleg/5s-microservice-template/pkg/interceptors"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 )

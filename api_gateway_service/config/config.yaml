@@ -10,13 +10,13 @@ http:
   httpClientDebug: false
   debugErrorsResponse: true
   ignoreLogUrls: [ "metrics" ]
-  routes:
-    - name: weather
-      method: GET
-      path: /weather
-      upstream: http://core_service:3003/weather
-      stripPath: false
-      preserveHost: false
+  # routes:
+  #   - name: weather
+  #     method: GET
+  #     path: /weather
+  #     upstream: http://core_service:3003/weather
+  #     stripPath: false
+  #     preserveHost: false
 probes:
   readinessPath: /ready
   livenessPath: /live

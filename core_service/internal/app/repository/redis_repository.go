@@ -5,12 +5,12 @@ import (
 	"encoding/json"
 	"time"
 
+	"github.com/kawaiiRichard/5s-test-backend/core_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/models"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 	"github.com/pkg/errors"
 	"github.com/redis/go-redis/v9"
-	"github.com/testovoleg/5s-microservice-template/core_service/config"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/models"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
 	"go.opentelemetry.io/otel/trace"
 )
 

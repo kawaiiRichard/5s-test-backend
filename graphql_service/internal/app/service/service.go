@@ -1,12 +1,12 @@
 package service
 
 import (
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/config"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/app/mutations"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/app/queries"
-	kafkaClient "github.com/testovoleg/5s-microservice-template/pkg/kafka"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/app/mutations"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/app/queries"
+	kafkaClient "github.com/kawaiiRichard/5s-test-backend/pkg/kafka"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 )
 
 type BugsService struct {

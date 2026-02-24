@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/avast/retry-go"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
+	kafkaMessages "github.com/kawaiiRichard/5s-test-backend/proto/kafka"
 	"github.com/segmentio/kafka-go"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
-	kafkaMessages "github.com/testovoleg/5s-microservice-template/proto/kafka"
 	"google.golang.org/protobuf/proto"
 )
 

@@ -7,13 +7,13 @@ import (
 	"time"
 
 	"github.com/heptiolabs/healthcheck"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/commands"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/constants"
+	kafkaClient "github.com/kawaiiRichard/5s-test-backend/pkg/kafka"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	"github.com/pkg/errors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/commands"
-	"github.com/testovoleg/5s-microservice-template/pkg/constants"
-	kafkaClient "github.com/testovoleg/5s-microservice-template/pkg/kafka"
 )
 
 const (

@@ -3,8 +3,8 @@ package kafka
 import (
 	"context"
 
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 	"github.com/segmentio/kafka-go"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
 )
 
 type Producer interface {

@@ -14,7 +14,7 @@ import (
 
 	"github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/introspection"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/graph_model"
+	model "github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/graph_model"
 	gqlparser "github.com/vektah/gqlparser/v2"
 	"github.com/vektah/gqlparser/v2/ast"
 )

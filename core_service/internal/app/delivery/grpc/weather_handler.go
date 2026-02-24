@@ -3,9 +3,9 @@ package grpc
 import (
 	"context"
 
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/commands"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/service"
-	pb "github.com/testovoleg/5s-microservice-template/core_service/proto"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/commands"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/service"
+	pb "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
 )
 
 type WeatherHandler struct {

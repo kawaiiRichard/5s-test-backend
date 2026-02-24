@@ -1,6 +1,6 @@
 package dto
 
-import coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
+import coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
 
 type InvoiceHandlerDto struct {
 	ID          string `json:"id,omitempty"`

@@ -3,8 +3,8 @@ package queries
 import (
 	"strconv"
 
-	model "github.com/testovoleg/5s-microservice-template/graphql_service/internal/graph_model"
-	"github.com/testovoleg/5s-microservice-template/pkg/utils"
+	model "github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/graph_model"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/utils"
 )
 
 type Queries struct {

@@ -3,9 +3,9 @@ package metrics
 import (
 	"fmt"
 
+	"github.com/kawaiiRichard/5s-test-backend/core_service/config"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
-	"github.com/testovoleg/5s-microservice-template/core_service/config"
 )
 
 type CoreServiceMetrics struct {

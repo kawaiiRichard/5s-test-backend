@@ -8,11 +8,11 @@ import (
 	"context"
 	"strconv"
 
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/app/queries"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/graph_model"
-	graph "github.com/testovoleg/5s-microservice-template/graphql_service/schema"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
-	"github.com/testovoleg/5s-microservice-template/pkg/utils"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/app/queries"
+	model "github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/graph_model"
+	graph "github.com/kawaiiRichard/5s-test-backend/graphql_service/schema"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/utils"
 )
 
 // Bugs is the resolver for the bugs field.

@@ -1,18 +1,19 @@
 package commands
 
 import (
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/dto"
 	uuid "github.com/satori/go.uuid"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/dto"
 )
 
 type Commands struct {
 	InvoiceHandlersList InvoiceHandlersListCmdHandler
 	UpdateProduct       UpdateProductCmdHandler
 	DeleteProduct       DeleteProductCmdHandler
+	GetWeather          GetWeatherCmdHandler 
 }
 
-func NewCommands(invoiceHandlersList InvoiceHandlersListCmdHandler, updateProduct UpdateProductCmdHandler, deleteProduct DeleteProductCmdHandler) *Commands {
-	return &Commands{InvoiceHandlersList: invoiceHandlersList, UpdateProduct: updateProduct, DeleteProduct: deleteProduct}
+func NewCommands(invoiceHandlersList InvoiceHandlersListCmdHandler, updateProduct UpdateProductCmdHandler, deleteProduct DeleteProductCmdHandler, getWeather GetWeatherCmdHandler,) *Commands {
+	return &Commands{InvoiceHandlersList: invoiceHandlersList, UpdateProduct: updateProduct, DeleteProduct: deleteProduct, GetWeather: getWeather, }
 }
 
 type InvoiceHandlersListCommand struct {

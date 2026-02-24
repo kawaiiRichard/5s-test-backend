@@ -7,10 +7,10 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/server"
-	_ "github.com/testovoleg/5s-microservice-template/docs"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/server"
+	_ "github.com/kawaiiRichard/5s-test-backend/docs"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 )
 
 // @title API Gateway Service

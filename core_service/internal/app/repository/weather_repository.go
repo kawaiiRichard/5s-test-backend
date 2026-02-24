@@ -1,4 +1,4 @@
-package client
+package repository
 
 import (
 	"context"
@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/models"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/models"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 )
 
 type WeatherAPIClient struct {

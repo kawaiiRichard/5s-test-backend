@@ -1,11 +1,10 @@
 package service
 
 import (
-	"github.com/testovoleg/5s-microservice-template/core_service/config"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/commands"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/repository"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/client"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/commands"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/repository"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 )
 
 type Service struct {
@@ -17,7 +16,7 @@ func NewAppService(
 	cfg *config.Config,
 	redisRepo repository.CacheRepository,
 	cloakRepo repository.IDMRepository,
-	weatherClient *client.WeatherAPIClient,
+	weatherClient *repository.WeatherAPIClient,
 ) *Service {
 
 	invoiceHandlersListCmdHandler := commands.NewInvoiceHandlersListHandler(log, cfg, redisRepo)

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 	"github.com/labstack/echo/v4"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
 )
 
 type MiddlewareManager interface {

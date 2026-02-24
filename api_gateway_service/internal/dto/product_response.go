@@ -3,7 +3,7 @@ package dto
 import (
 	"time"
 
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
+	coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
 )
 
 type ProductResponse struct {

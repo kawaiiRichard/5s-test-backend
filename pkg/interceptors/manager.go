@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 )

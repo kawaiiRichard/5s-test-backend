@@ -5,16 +5,16 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/kawaiiRichard/5s-test-backend/pkg/constants"
+	kafkaClient "github.com/kawaiiRichard/5s-test-backend/pkg/kafka"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/postgres"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/probes"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/redis"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/utils"
 	"github.com/pkg/errors"
 	"github.com/spf13/viper"
-	"github.com/testovoleg/5s-microservice-template/pkg/constants"
-	kafkaClient "github.com/testovoleg/5s-microservice-template/pkg/kafka"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/postgres"
-	"github.com/testovoleg/5s-microservice-template/pkg/probes"
-	"github.com/testovoleg/5s-microservice-template/pkg/redis"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
-	"github.com/testovoleg/5s-microservice-template/pkg/utils"
 )
 
 var configPath string

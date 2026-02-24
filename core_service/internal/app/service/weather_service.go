@@ -3,17 +3,17 @@ package service
 import (
 	"context"
 
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/client"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/models"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/repository"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/models"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 )
 
 type WeatherService struct {
-	weatherClient *client.WeatherAPIClient
+	weatherClient *repository.WeatherAPIClient
 	logger        logger.Logger
 }
 
-func NewWeatherService(weatherClient *client.WeatherAPIClient, logger logger.Logger) *WeatherService {
+func NewWeatherService(weatherClient *repository.WeatherAPIClient, logger logger.Logger) *WeatherService {
 	return &WeatherService{
 		weatherClient: weatherClient,
 		logger:        logger,

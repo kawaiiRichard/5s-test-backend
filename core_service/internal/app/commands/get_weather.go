@@ -3,11 +3,11 @@ package commands
 import (
 	"context"
 
-	"github.com/testovoleg/5s-microservice-template/core_service/config"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/client"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/models"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/repository"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/models"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 )
 
 type GetWeatherCommand struct {
@@ -29,10 +29,10 @@ type GetWeatherCmdHandler interface {
 type getWeatherCmdHandler struct {
 	log           logger.Logger
 	cfg           *config.Config
-	weatherClient *client.WeatherAPIClient
+	weatherClient *repository.WeatherAPIClient
 }
 
-func NewGetWeatherCmdHandler(log logger.Logger, cfg *config.Config, weatherClient *client.WeatherAPIClient) *getWeatherCmdHandler {
+func NewGetWeatherCmdHandler(log logger.Logger, cfg *config.Config, weatherClient *repository.WeatherAPIClient) *getWeatherCmdHandler {
 	return &getWeatherCmdHandler{
 		log:           log,
 		cfg:           cfg,

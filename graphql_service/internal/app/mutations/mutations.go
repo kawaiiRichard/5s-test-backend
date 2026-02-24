@@ -3,7 +3,7 @@ package mutations
 import (
 	"time"
 
-	model "github.com/testovoleg/5s-microservice-template/graphql_service/internal/graph_model"
+	model "github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/graph_model"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 

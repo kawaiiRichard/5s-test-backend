@@ -20,22 +20,21 @@ import (
 	grpc_ctxtags "github.com/grpc-ecosystem/go-grpc-middleware/tags"
 	grpc_prometheus "github.com/grpc-ecosystem/go-grpc-prometheus"
 
-	"github.com/testovoleg/5s-microservice-template/core_service/config"
-	coreGrpc "github.com/testovoleg/5s-microservice-template/core_service/internal/app/delivery/grpc"
-	readerKafka "github.com/testovoleg/5s-microservice-template/core_service/internal/app/delivery/kafka"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/repository"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/service"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/client"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/metrics"
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
-	"github.com/testovoleg/5s-microservice-template/pkg/interceptors"
-	kafkaClient "github.com/testovoleg/5s-microservice-template/pkg/kafka"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	redisClient "github.com/testovoleg/5s-microservice-template/pkg/redis"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/config"
+	coreGrpc "github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/delivery/grpc"
+	readerKafka "github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/delivery/kafka"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/repository"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/service"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/metrics"
+	coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/interceptors"
+	kafkaClient "github.com/kawaiiRichard/5s-test-backend/pkg/kafka"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	redisClient "github.com/kawaiiRichard/5s-test-backend/pkg/redis"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 	"go.opentelemetry.io/otel"
 
-	weatherpb "github.com/testovoleg/5s-microservice-template/core_service/proto"
+	weatherpb "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
 )
 
 type server struct {
@@ -50,7 +49,7 @@ type server struct {
 	keycloakClient *gocloak.GoCloak
 	grpcServer     *grpc.Server
 	grpcListener   net.Listener
-	weatherClient  *client.WeatherAPIClient 
+	weatherClient  *repository.WeatherAPIClient 
 }
 
 func NewServer(log logger.Logger, cfg *config.Config) *server {
@@ -58,7 +57,7 @@ func NewServer(log logger.Logger, cfg *config.Config) *server {
 }
 
 func (s *server) initClients() {
-	s.weatherClient = client.NewWeatherAPIClient(s.cfg.Weather.APIKey, s.cfg.Weather.BaseURL, s.log)
+	s.weatherClient = repository.NewWeatherAPIClient(s.cfg.Weather.APIKey, s.cfg.Weather.BaseURL, s.log)
 }
 
 func (s *server) Run() error {

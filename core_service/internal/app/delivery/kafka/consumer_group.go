@@ -5,11 +5,11 @@ import (
 	"sync"
 
 	"github.com/go-playground/validator"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/app/service"
+	"github.com/kawaiiRichard/5s-test-backend/core_service/internal/metrics"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 	"github.com/segmentio/kafka-go"
-	"github.com/testovoleg/5s-microservice-template/core_service/config"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/app/service"
-	"github.com/testovoleg/5s-microservice-template/core_service/internal/metrics"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
 )
 
 const (

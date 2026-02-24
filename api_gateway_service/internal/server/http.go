@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kawaiiRichard/5s-test-backend/docs"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
-	"github.com/testovoleg/5s-microservice-template/docs"
 )
 
 const (

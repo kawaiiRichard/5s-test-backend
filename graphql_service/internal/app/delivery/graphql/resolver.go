@@ -2,11 +2,11 @@ package graph_resolvers
 
 import (
 	"github.com/go-playground/validator"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/config"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/app/service"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/metrics"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/middlewares"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/app/service"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/metrics"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/middlewares"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
 )
 
 // This file will not be regenerated automatically.

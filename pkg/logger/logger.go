@@ -4,7 +4,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/testovoleg/5s-microservice-template/pkg/constants"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/constants"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )

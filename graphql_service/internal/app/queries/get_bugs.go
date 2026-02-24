@@ -3,11 +3,11 @@ package queries
 import (
 	"context"
 
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/config"
-	model "github.com/testovoleg/5s-microservice-template/graphql_service/internal/graph_model"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
+	coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/config"
+	model "github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/graph_model"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 )
 
 type GetBugsHandler interface {

@@ -3,8 +3,8 @@ package models
 import (
 	"time"
 
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
-	"github.com/testovoleg/5s-microservice-template/pkg/utils"
+	coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/utils"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 

@@ -3,11 +3,11 @@ package commands
 import (
 	"context"
 
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/dto"
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/dto"
+	coreService "github.com/kawaiiRichard/5s-test-backend/core_service/proto"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 )
 
 type InvoiceHandlersListCmdHandler interface {

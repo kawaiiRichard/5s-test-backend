@@ -1,4 +1,4 @@
-module github.com/testovoleg/5s-microservice-template
+module github.com/kawaiiRichard/5s-test-backend
 
 go 1.25.0
 

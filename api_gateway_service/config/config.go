@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/kawaiiRichard/5s-test-backend/pkg/constants"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/kafka"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/probes"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/utils"
 	"github.com/pkg/errors"
-	"github.com/testovoleg/5s-microservice-template/pkg/constants"
-	"github.com/testovoleg/5s-microservice-template/pkg/kafka"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/probes"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
-	"github.com/testovoleg/5s-microservice-template/pkg/utils"
 
 	"github.com/spf13/viper"
 )

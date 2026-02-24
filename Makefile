@@ -14,7 +14,7 @@ run_graph:
 
 docker_dev:
 	@echo Starting local docker dev compose
-	docker-compose -f docker-compose.yaml up --build
+	docker-compose -f .docker/docker-compose.yaml --project-directory . up --build
 
 local:
 	@echo Starting local docker compose

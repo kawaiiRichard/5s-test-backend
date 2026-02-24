@@ -7,11 +7,11 @@ package graph_resolvers
 import (
 	"context"
 
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/app/mutations"
-	"github.com/testovoleg/5s-microservice-template/graphql_service/internal/graph_model"
-	graph "github.com/testovoleg/5s-microservice-template/graphql_service/schema"
-	"github.com/testovoleg/5s-microservice-template/pkg/constants"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
+	"github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/app/mutations"
+	model "github.com/kawaiiRichard/5s-test-backend/graphql_service/internal/graph_model"
+	graph "github.com/kawaiiRichard/5s-test-backend/graphql_service/schema"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/constants"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 )
 
 // CreateBug is the resolver for the createBug field.

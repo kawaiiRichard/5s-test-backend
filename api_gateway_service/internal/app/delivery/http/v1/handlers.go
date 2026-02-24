@@ -4,17 +4,16 @@ import (
 	"net/http"
 
 	"github.com/go-playground/validator"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/config"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/app/commands"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/app/service"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/dto"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/metrics"
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/internal/middlewares"
+	httpErrors "github.com/kawaiiRichard/5s-test-backend/pkg/http_errors"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
 	"github.com/labstack/echo/v4"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/app/commands"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/app/service"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/dto"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/metrics"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/internal/middlewares"
-	coreService "github.com/testovoleg/5s-microservice-template/core_service/proto"
-	httpErrors "github.com/testovoleg/5s-microservice-template/pkg/http_errors"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -71,7 +70,7 @@ func (h *appHandlers) InvoiceHandlerList() echo.HandlerFunc {
 
 		res, err := h.svc.Commands.InvoiceHandlersList.Handle(ctx, commands.NewInvoiceHandlersListCommand(reqDto))
 		if err != nil {
-			h.log.WarnMsg("CreateProduct", err)
+			h.log.WarnMsg("InvoiceHandlersList", err)
 			h.metrics.ErrorHttpRequests.Inc()
 			return httpErrors.ErrorCtxResponse(c, err, h.cfg.Http.DebugErrorsResponse)
 		}
@@ -81,22 +80,16 @@ func (h *appHandlers) InvoiceHandlerList() echo.HandlerFunc {
 	}
 }
 
-func (h *appHandlers) traceErr(span trace.Span, err error) {
-	span.SetStatus(codes.Error, "operation in api_gateway failed")
-	span.RecordError(err)
-	h.metrics.ErrorHttpRequests.Inc()
-}
-
 // @Summary Get weather forecast
-// @Description Get current weather for a city using OpenWeatherMap API
+// @Description Get current weather for a city
 // @Tags weather
 // @Accept json
 // @Produce json
 // @Param city query string true "City name" default(Moscow)
 // @Param country_code query string false "Country code (ISO 3166)" default(RU)
-// @Success 200 {object} coreService.GetWeatherResponse
-// @Failure 400 {object} object{code=int,message=string} "City parameter is required"
-// @Failure 500 {object} object{code=int,message=string} "Failed to fetch weather data"
+// @Success 200 {object} dto.GetWeatherResponse
+// @Failure 400 {object} httpErrors.RestErr
+// @Failure 500 {object} httpErrors.RestErr
 // @Router /weather [get]
 func (h *appHandlers) GetWeather() echo.HandlerFunc {
 	return func(c echo.Context) error {
@@ -106,14 +99,15 @@ func (h *appHandlers) GetWeather() echo.HandlerFunc {
 		city := c.QueryParam("city")
 		if city == "" {
 			err := httpErrors.NewBadRequestError(c, "city parameter is required", h.cfg.Http.DebugErrorsResponse)
-			h.log.Error("city parameter is required", err)
+			h.log.WarnMsg("city parameter is required", err)
 			h.traceErr(span, err)
 			return httpErrors.ErrorCtxResponse(c, err, h.cfg.Http.DebugErrorsResponse)
 		}
 
 		countryCode := c.QueryParam("country_code")
 
-		weather, err := h.svc.GetWeather(ctx, &coreService.GetWeatherRequest{
+		// Используем команду через сервис
+		weather, err := h.svc.Commands.GetWeather.Handle(ctx, &commands.GetWeatherQuery{
 			City:        city,
 			CountryCode: countryCode,
 		})
@@ -126,4 +120,10 @@ func (h *appHandlers) GetWeather() echo.HandlerFunc {
 		h.metrics.SuccessHttpRequests.Inc()
 		return c.JSON(http.StatusOK, weather)
 	}
+}
+
+func (h *appHandlers) traceErr(span trace.Span, err error) {
+	span.SetStatus(codes.Error, "operation in api_gateway failed")
+	span.RecordError(err)
+	h.metrics.ErrorHttpRequests.Inc()
 }

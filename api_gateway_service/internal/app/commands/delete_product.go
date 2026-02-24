@@ -4,12 +4,12 @@ import (
 	"context"
 	"time"
 
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/config"
+	kafkaClient "github.com/kawaiiRichard/5s-test-backend/pkg/kafka"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/logger"
+	"github.com/kawaiiRichard/5s-test-backend/pkg/tracing"
+	kafkaMessages "github.com/kawaiiRichard/5s-test-backend/proto/kafka"
 	"github.com/segmentio/kafka-go"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
-	kafkaClient "github.com/testovoleg/5s-microservice-template/pkg/kafka"
-	"github.com/testovoleg/5s-microservice-template/pkg/logger"
-	"github.com/testovoleg/5s-microservice-template/pkg/tracing"
-	kafkaMessages "github.com/testovoleg/5s-microservice-template/proto/kafka"
 	"google.golang.org/protobuf/proto"
 )
 

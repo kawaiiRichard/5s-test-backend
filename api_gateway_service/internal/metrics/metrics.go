@@ -3,9 +3,9 @@ package metrics
 import (
 	"fmt"
 
+	"github.com/kawaiiRichard/5s-test-backend/api_gateway_service/config"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
-	"github.com/testovoleg/5s-microservice-template/api_gateway_service/config"
 )
 
 type ApiGatewayMetrics struct {
